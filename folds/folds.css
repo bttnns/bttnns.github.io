@@ -153,7 +153,6 @@ h3 {
 .act-two { display: grid; text-align: left; line-height: 1.15; }
 .act-two b { font-weight: 680; }
 .act-two small { display: flex; align-items: center; gap: 0.3rem; margin-top: 0.15rem; font-size: 0.8rem; font-weight: 500; color: var(--dim); }
-.act-two .apple { width: 0.75rem; height: 0.9rem; fill: currentColor; }
 .act.quiet {
   background: transparent;
   color: var(--ink);
@@ -625,6 +624,7 @@ h3 {
   font-size: 0.9rem;
 }
 .foot a { color: var(--dim); }
+.foot .credit { flex-basis: 100%; margin: 0; font-size: 0.75rem; }
 
 @media (max-width: 60rem) {
   .tiles { grid-template-columns: 1fr; }
