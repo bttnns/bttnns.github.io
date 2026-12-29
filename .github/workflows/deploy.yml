@@ -35,7 +35,7 @@ jobs:
           echo "$PWD/.github/scripts/node_modules/.bin" >> "$GITHUB_PATH"
 
       - name: Stage source
-        run: rsync -a --exclude='.git' --exclude='.github' --exclude='Makefile' --exclude='/atc' --exclude='/privacy' --exclude='/folds' ./ stage/
+        run: rsync -a --exclude='.git' --exclude='.github' --exclude='Makefile' --exclude='/atc' --exclude='/privacy' ./ stage/
 
       - name: Inject cache-busting version into asset URLs
         run: |
@@ -54,7 +54,7 @@ jobs:
       - name: Assemble dist/ (JS obfuscation + minify, from the class-mangled tree)
         run: |
           rsync -a mangled/ dist/
-          cp -R atc privacy folds dist/
+          cp -R atc privacy dist/
           touch dist/.nojekyll
 
           javascript-obfuscator mangled/a/site.js --output dist/a/site.js \
@@ -83,7 +83,7 @@ jobs:
       - name: Check that the build changed nothing a visitor reads
         # Fails the deploy if any text, attribute or copied file in dist/
         # differs from the source by more than a renamed class.
-        run: node .github/scripts/site-classes.mjs verify class-map.json stage dist atc privacy folds
+        run: node .github/scripts/site-classes.mjs verify class-map.json stage dist atc privacy
 
       - uses: actions/upload-pages-artifact@v5
         with:
